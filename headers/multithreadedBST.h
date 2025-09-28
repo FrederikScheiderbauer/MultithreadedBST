@@ -16,8 +16,6 @@ class MultiThreadedBST {
     public:
         MultiThreadedBST(int workerCount);
         ~MultiThreadedBST();
-        //static std::unique_ptr<std::optional<int>> searchResults;
-        //static std::unique_ptr<int> searchKeys;
         void bulkInsert(std::vector<std::pair<int,int>>); // parameter: vector of key-value pairs
         std::vector<std::optional<int>> bulkSearch(std::vector<int>); // parameter: vector of keys | output: vector of optional ofvalues
     private:
@@ -36,20 +34,15 @@ struct SearchTask: public Task {
     void run(int threadIndex, int threadCount) {
         int newIndex = index.fetch_add(1);
         while(newIndex < size) {
-            //std::cout << "Hello from  Thread:" << threadIndex << "with atomic Index" << newIndex << std::endl;
             int key = keys[newIndex];
             BSTNode* curNode = root;
             bool foundOne = false;
             while(curNode != nullptr) {
                 if(curNode->key == key) {
-                    //std::cout << "found Key" << key << "with Value" << curNode->value << std::endl;
-                    //found it!
-                    //put Value into resultvector
-                    results[newIndex] = curNode->value;// = curNode->value;
+
+                    results[newIndex] = curNode->value;
                     foundOne = true;
-                    //if(results[newIndex] == curNode->value ) { 
-                        //std::cout << results[newIndex].value() << std::endl;
-                    //}
+
                     break;
                 }
                 if(key < curNode->key) {
